@@ -138,9 +138,20 @@ const Register = () => {
                                     <input type="text" name="employeeId" required className="w-full px-3 py-2 mt-1 border border-gray-300 rounded-md focus:ring-primary focus:border-primary" onChange={handleChange} />
                                 </div>
                                 <div className="col-span-2">
-                                    <label className="text-sm font-medium text-gray-700">Institution Access Code (Security)</label>
-                                    <input type="password" name="accessCode" required placeholder="Required for Staff Registration" className="w-full px-3 py-2 mt-1 border border-gray-300 rounded-md focus:ring-red-500 focus:border-red-500 border-l-4 border-l-red-500" onChange={handleChange} />
-                                    <p className="text-xs text-gray-500 mt-1">Both Regular Faculty and Admins require the institution security code.</p>
+                                    <label className="text-sm font-medium text-gray-700">
+                                        {staffRole === 'faculty' ? 'Faculty Access Code (Security)' : 'Admin Access Code (Security)'}
+                                    </label>
+                                    <input 
+                                        type="password" 
+                                        name="accessCode" 
+                                        required 
+                                        placeholder={staffRole === 'faculty' ? 'Required for Faculty Registration' : 'Required for Admin Registration'} 
+                                        className="w-full px-3 py-2 mt-1 border border-gray-300 rounded-md focus:ring-red-500 focus:border-red-500 border-l-4 border-l-red-500" 
+                                        onChange={handleChange} 
+                                    />
+                                    <p className="text-xs text-gray-500 mt-1">
+                                        {staffRole === 'faculty' ? 'Regular Faculty requires the faculty security code.' : 'Department Admins require the admin security code.'}
+                                    </p>
                                 </div>
                             </>
                         )}

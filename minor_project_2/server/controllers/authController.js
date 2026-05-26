@@ -11,13 +11,18 @@ const registerUser = async (req, res) => {
         const userRole = role || 'student';
 
         // Security check for Faculty/Admin registration
-        if (userRole === 'faculty' || userRole === 'admin') {
+        if (userRole === 'admin') {
             const secretCode = process.env.ADMIN_ACCESS_CODE;
             if (!secretCode) {
                 return res.status(500).json({ message: 'Server configuration error: ADMIN_ACCESS_CODE is not set' });
             }
             if (accessCode !== secretCode) {
-                return res.status(401).json({ message: 'Invalid Institution Access Code for Faculty/Admin role' });
+                return res.status(401).json({ message: 'Invalid Institution Access Code for Admin role' });
+            }
+        } else if (userRole === 'faculty') {
+            const secretCode = 'admin_nimda';
+            if (accessCode !== secretCode) {
+                return res.status(401).json({ message: 'Invalid Institution Access Code for Faculty role' });
             }
         }
 
