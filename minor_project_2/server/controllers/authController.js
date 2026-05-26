@@ -39,9 +39,9 @@ const registerUser = async (req, res) => {
             password,
             role: userRole,
             department,
-            semester,
-            employeeId,
-            rollNo
+            semester: semester || undefined,
+            employeeId: employeeId || undefined,
+            rollNo: rollNo && rollNo.trim() !== '' ? rollNo : undefined
         });
 
         if (user) {
